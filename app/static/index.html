@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knowledge Hub</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="glow"></div>
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="pill">MongoDB · FAISS · FastAPI</span>
+        <h1>Knowledge Hub</h1>
+        <p>
+          Curate documents, manage collaborators, and ask questions backed by a
+          retrieval-augmented LLM pipeline.
+        </p>
+        <div class="hero-actions">
+          <button type="button" data-scroll="#file-upload">Upload a file</button>
+          <button type="button" class="ghost" data-scroll="#ask">
+            Ask a question
+          </button>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="metric">
+          <span class="label">Storage</span>
+          <strong>Mongo GridFS</strong>
+        </div>
+        <div class="metric">
+          <span class="label">Vector DB</span>
+          <strong>FAISS IP index</strong>
+        </div>
+        <div class="metric">
+          <span class="label">LLM</span>
+          <strong>aipipe gpt-4o-mini</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section id="file-upload" class="panel accent">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Ingest</p>
+            <h2>Upload a document</h2>
+          </div>
+          <button id="refresh-files" class="ghost small">Refresh files</button>
+        </div>
+        <form id="upload-form" class="stack">
+          <label class="file-input">
+            <span>Select file</span>
+            <input type="file" name="file" required />
+          </label>
+          <label>
+            Description
+            <input type="text" name="description" placeholder="Optional note" />
+          </label>
+          <button type="submit">Upload & chunk</button>
+        </form>
+        <p class="hint">Text & PDF supported. Chunks are auto embedded.</p>
+      </section>
+
+      <section id="ask" class="panel">
+        <div class="panel-header">
+          <p class="eyebrow">Question answering</p>
+          <h2>Ask the knowledge base</h2>
+        </div>
+        <form id="ask-form" class="stack">
+          <textarea
+            name="question"
+            rows="4"
+            placeholder="Ex: Summarize onboarding policies."
+            required
+          ></textarea>
+          <button type="submit">Ask & retrieve</button>
+        </form>
+        <div id="rag-result" class="rag-result empty">
+          <p>Responses land here with cited sources.</p>
+        </div>
+      </section>
+
+      <section id="files" class="panel stretch">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Knowledge assets</p>
+            <h2>Files</h2>
+          </div>
+        </div>
+        <div id="file-list" class="list-grid"></div>
+      </section>
+
+      <section id="users" class="panel stretch">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Team</p>
+            <h2>Users</h2>
+          </div>
+          <button id="refresh-users" class="ghost small">Refresh users</button>
+        </div>
+        <form id="user-form" class="grid-form">
+          <input type="text" name="name" placeholder="Name" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="text" name="role" placeholder="Role" required />
+          <button type="submit">Create user</button>
+        </form>
+        <div id="user-list" class="list-grid"></div>
+      </section>
+    </main>
+
+    <template id="file-row-template">
+      <article class="tile file-row">
+        <div class="tile-body">
+          <h3 data-field="filename"></h3>
+          <p data-field="meta"></p>
+        </div>
+        <div class="actions">
+          <button data-action="edit" class="ghost small">Edit</button>
+          <button data-action="delete" class="danger small">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="user-row-template">
+      <article class="tile user-row">
+        <div class="tile-body">
+          <h3 data-field="name"></h3>
+          <p data-field="details"></p>
+        </div>
+        <div class="actions">
+          <button data-action="edit" class="ghost small">Edit</button>
+          <button data-action="delete" class="danger small">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>
+
